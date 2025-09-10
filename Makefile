@@ -2,7 +2,7 @@
 VERSION = 4.6
 
 # these variables can be configured by e.g. `make SCRONTABS=/different/path`
-PREFIX = /usr/local
+PREFIX ?= /usr/local
 CRONTAB_GROUP = wheel
 SCRONTABS = /etc/cron.d
 CRONTABS = /var/spool/cron/crontabs
