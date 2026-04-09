@@ -189,7 +189,7 @@ main(int ac, char **av)
 					close(fd);
 					EditFile(caller, tmp);
 					/* Reopen by path to get editor's changes (handles atomic save editors like helix) */
-					fd = open(tmp, O_RDONLY);
+					fd = open(tmp, O_RDONLY | O_NOFOLLOW);
 					if (fd < 0) {
 						printlogf(0, "unable to read edited file %s: %s\n", tmp, strerror(errno));
 						free(tmp);
@@ -217,7 +217,7 @@ main(int ac, char **av)
 				 * Read from repFd, write to fd for "$CDir/$USER.new"
 				 */
 				snprintf(path, sizeof(path), "%s.new", pas->pw_name);
-				if ((fd = open(path, O_CREAT|O_TRUNC|O_EXCL|O_APPEND|O_WRONLY, 0600)) >= 0) {
+				if ((fd = open(path, O_CREAT|O_TRUNC|O_EXCL|O_APPEND|O_WRONLY|O_NOFOLLOW, 0600)) >= 0) {
 					while ((n = read(repFd, buf, sizeof(buf))) > 0) {
 						write(fd, buf, n);
 					}
