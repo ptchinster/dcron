@@ -400,10 +400,7 @@ main(int ac, char **av)
 				TestJobs(t1, t2);
 				RunJobs();
 				sleep(5);
-				if (CheckJobs() > 0)
-					stime = 10;
-				else
-					stime = 60;
+				stime = (CheckJobs() > 0) ? 10 : 60;
 				t1 = t2;
 			}
 		}
